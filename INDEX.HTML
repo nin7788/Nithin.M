@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nithin M – Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0812;           /* dark base */
+      --text: #eae6ff;         /* light foreground */
+      --muted: #bdb7d5;
+      --card: #141027;
+      --accent: 270 90% 60%;   /* H S L for purple */
+      --ring: 270 90% 70%;
+      --shadow: 270 50% 10%;
+    }
+    :root.light{
+      --bg: #f7f4ff;
+      --text: #1b1034;
+      --muted: #4a3f6d;
+      --card: #ffffff;
+      --accent: 270 80% 45%;
+      --ring: 270 80% 55%;
+      --shadow: 270 40% 40%;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: var(--bg); color: var(--text);
+      line-height:1.6; overflow-x:hidden;
+    }
+    a{color:hsl(var(--accent)); text-decoration:none}
+    a:hover{text-decoration:underline}
+
+    /* --- Bubble background --- */
+    .bubble-bg{
+      position: fixed; inset: -20vmax; z-index:-1; pointer-events:none;
+      background:
+        radial-gradient(40vmax 40vmax at 10% 20%, hsl(270 90% 30% / .35), transparent 60%),
+        radial-gradient(30vmax 30vmax at 90% 10%, hsl(280 90% 40% / .25), transparent 60%),
+        radial-gradient(35vmax 35vmax at 70% 90%, hsl(260 90% 35% / .3), transparent 60%),
+        radial-gradient(50vmax 50vmax at 0% 100%, hsl(300 90% 25% / .2), transparent 60%);
+      filter:saturate(1.1) blur(0.5px);
+    }
+    .bubbles{ position: fixed; inset:0; overflow:hidden; z-index:-1; }
+    .bubble{ position:absolute; border-radius:50%; background: hsl(var(--accent)/.18); box-shadow: 0 0 30px hsl(var(--accent)/.35) inset, 0 0 40px hsl(var(--accent)/.25);
+      animation: rise linear infinite; opacity:.8 }
+    @keyframes rise{ to { transform: translateY(-110vh) scale(1.05); } }
+
+    /* --- Layout --- */
+    .container{ width:min(1100px, 92%); margin:0 auto; }
+    header{ position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.2) blur(8px); background:color-mix(in oklab, var(--bg) 80%, black 20%/0.4); border-bottom:1px solid hsl(var(--accent)/.15)}
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+    .brand{ display:flex; gap:10px; align-items:center; font-weight:800; letter-spacing:.3px }
+    .brand .dot{ width:10px; height:10px; border-radius:50%; background:hsl(var(--accent)); box-shadow:0 0 12px hsl(var(--accent)); }
+    .nav a{ margin:0 10px; font-weight:600; opacity:.9 }
+    .nav .actions{ display:flex; gap:10px; align-items:center }
+    .btn{ display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:14px; border:1px solid hsl(var(--accent)/.35); background: linear-gradient(180deg, hsl(var(--accent)/.12), transparent); color:var(--text); box-shadow:0 8px 24px hsl(var(--shadow)/.35); cursor:pointer; font-weight:600 }
+    .btn:hover{ transform: translateY(-1px); }
+    .ghost{ background:transparent; border-color:hsl(var(--accent)/.25) }
+
+    /* --- Hero --- */
+    .hero{ display:grid; grid-template-columns:1.1fr .9fr; gap:28px; align-items:center; padding:56px 0 24px }
+    .tag{ display:inline-block; padding:6px 10px; border-radius:999px; border:1px solid hsl(var(--accent)/.4); font-size:12px; letter-spacing:.4px; opacity:.95; background: hsl(var(--accent)/.08); }
+    .title{ font-size:clamp(28px, 5vw, 48px); line-height:1.15; margin:12px 0 8px; font-weight:800 }
+    .subtitle{ font-size:clamp(16px, 2.2vw, 18px); color:var(--muted) }
+    .cta{ display:flex; gap:10px; margin-top:18px; flex-wrap:wrap }
+
+    .avatar-card{ background:var(--card); border:1px solid hsl(var(--accent)/.15); border-radius:24px; padding:18px; box-shadow: 0 10px 30px hsl(var(--shadow)/.4) }
+    .avatar{ width:100%; aspect-ratio: 1 / 1; border-radius:18px; background:linear-gradient(145deg, hsl(var(--accent)/.15), transparent); display:grid; place-items:center; font-weight:800; font-size:48px }
+
+    /* --- Sections --- */
+    section{ padding:34px 0 }
+    .section-title{ font-size:22px; margin:0 0 14px; letter-spacing:.3px }
+    .card-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:16px }
+    .card{ background:var(--card); border:1px solid hsl(var(--accent)/.15); border-radius:18px; padding:16px; box-shadow:0 8px 24px hsl(var(--shadow)/.4); transition:transform .15s ease }
+    .card:hover{ transform: translateY(-2px)}
+    .chip{ display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; border:1px solid hsl(var(--accent)/.3); font-size:12px; background:hsl(var(--accent)/.08) }
+
+    /* Skills */
+    .skills{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px }
+    .skill{ background:var(--card); border:1px solid hsl(var(--accent)/.15); border-radius:14px; padding:14px }
+    .bar{ height:10px; width:100%; background:linear-gradient( to right, hsl(var(--accent)), hsl(var(--accent)/.6) ); border-radius:999px; position:relative; overflow:hidden }
+    .bar::before{ content:""; position:absolute; inset:0; background: repeating-linear-gradient(90deg, #fff0 0 10px, #fff1 10px 20px); mix-blend-mode: overlay; animation: flow 3s linear infinite }
+    @keyframes flow{ to{ transform: translateX(100%) } }
+
+    /* Timeline */
+    .timeline{ position:relative; padding-left:18px }
+    .timeline::before{ content:""; position:absolute; left:6px; top:0; bottom:0; width:2px; background:hsl(var(--accent)/.35) }
+    .t-item{ position:relative; margin:10px 0; padding:10px 12px 10px 16px; background:var(--card); border:1px solid hsl(var(--accent)/.15); border-radius:12px }
+    .t-item::before{ content:""; position:absolute; left:-2px; top:14px; width:10px; height:10px; border-radius:50%; background:hsl(var(--accent)); box-shadow:0 0 0 3px hsl(var(--accent)/.25) }
+
+    /* Projects filter */
+    .toolbar{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:10px 0 18px }
+    .input{ padding:10px 12px; border-radius:12px; border:1px solid hsl(var(--accent)/.25); background:transparent; color:var(--text) }
+
+    /* Footer */
+    footer{ padding:24px 0 40px; color:var(--muted); border-top:1px dashed hsl(var(--accent)/.3) }
+
+    /* Back to top */
+    #toTop{ position:fixed; right:16px; bottom:16px; z-index:40; display:none }
+
+    /* Small screens */
+    @media (max-width: 860px){ .hero{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <!-- Bubble layers -->
+  <div class="bubble-bg"></div>
+  <div class="bubbles" id="bubbles"></div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> Nithin M</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <button class="btn ghost" id="themeBtn" title="Toggle theme">🌓</button>
+        <label class="chip" title="Accent color">
+          🎨 Hue
+          <input id="hue" type="range" min="250" max="300" value="270" style="width:120px"/>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="about">
+      <div>
+        <span class="tag">BCA @ Christ Academy Institute for Advanced Studies, Bengaluru University</span>
+        <h1 class="title">Hi, I'm Nithin M</h1>
+        <p class="subtitle">UG 3rd year (5th Sem, B Section) • Bengaluru, India • 8217282848</p>
+        <p class="subtitle">I enjoy building clean UIs and learning CS fundamentals. Focus areas: <strong>Python</strong>, <strong>Java</strong>, <strong>C++</strong>.</p>
+        <div class="cta">
+          <a class="btn" href="https://instagram.com/nithin_mohan07" target="_blank" rel="noreferrer">📸 Instagram</a>
+          <button class="btn" id="printBtn">🧾 Save as PDF</button>
+          <a class="btn ghost" href="#contact">✉️ Contact</a>
+        </div>
+      </div>
+      <div class="avatar-card">
+        <div class="avatar" aria-label="Avatar placeholder">NM</div>
+        <div style="margin-top:10px; color:var(--muted); font-size:14px">Purple + bubble theme • Toggle hue for fun ✨</div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills">
+        <div class="skill">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <strong>Python</strong><span class="chip">Core • OOP</span>
+          </div>
+          <div class="bar" style="--val:85%"><div style="width:85%"></div></div>
+        </div>
+        <div class="skill">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <strong>Java</strong><span class="chip">OOP • DSA</span>
+          </div>
+          <div class="bar"><div style="width:75%"></div></div>
+        </div>
+        <div class="skill">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <strong>C++</strong><span class="chip">STL • DSA</span>
+          </div>
+          <div class="bar"><div style="width:70%"></div></div>
+        </div>
+        <div class="skill">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <strong>Web</strong><span class="chip">HTML • CSS • JS</span>
+          </div>
+          <div class="bar"><div style="width:65%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="toolbar">
+        <input class="input" id="search" placeholder="Search projects... (e.g., python)"/>
+        <span class="chip">Filter: <select id="filter" class="input" style="padding:6px 8px">
+          <option value="all">All</option>
+          <option value="python">Python</option>
+          <option value="java">Java</option>
+          <option value="cpp">C++</option>
+          <option value="web">Web</option>
+        </select></span>
+      </div>
+      <div class="card-grid" id="projectGrid">
+        <!-- Cards inserted by JS -->
+      </div>
+    </section>
+
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="timeline">
+        <div class="t-item">
+          <strong>Bachelor of Computer Application (BCA)</strong>
+          <div>Christ Academy Institute for Advanced Studies, Bengaluru University</div>
+          <div>UG 3rd Year • 5th Sem • B Section</div>
+        </div>
+      </div>
+    </section>
+
+<section id="certificates">
+  <h2 class="section-title">Certificates</h2>
+  <div class="card-grid">
+    <article class="card">
+      <h3>Introduction to Data Analytics</h3>
+      <p>Simplilearn SkillUp • 19th Aug 2025</p>
+      <a class="btn" href="DA.COURSE (2).pdf.png" target="_blank">View Certificate</a>
+    </article>
+    <article class="card">
+      <h3>Basics of Computer Networking</h3>
+      <p>Great Learning Academy • Sept 2024</p>
+      <a class="btn" href="Nithin.M20240918-74-1l58jns.jpg" target="_blank">View Certificate</a>
+    </article>
+    <article class="card">
+      <h3>Data Analyst 101</h3>
+      <p>Certificate Code: 8826616 • Aug 2025</p>
+      <a class="btn" href="DA2.COURSE.pdf" target="_blank">View Certificate</a>
+    </article>
+  </div>
+</section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact</h2>
+      <div class="card">
+        <form id="contactForm">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+            <label> Name<br><input class="input" name="name" required placeholder="Your name"></label>
+            <label> Email<br><input class="input" type="email" name="email" required placeholder="you@example.com"></label>
+          </div>
+          <label> Message<br><textarea class="input" name="message" rows="5" required placeholder="Say hello..."></textarea></label>
+          <div style="display:flex; gap:10px; margin-top:10px">
+            <button class="btn" type="submit">Send</button>
+            <button class="btn ghost" type="reset">Reset</button>
+          </div>
+          <p id="formStatus" style="margin-top:8px; color:var(--muted)"></p>
+        </form>
+        <p style="margin-top:10px">Or reach me at <a href="tel:+918217282848">+91 82172 82848</a> • <a href="https://instagram.com/nithin_mohan07" target="_blank" rel="noreferrer">@nithin_mohan07</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Nithin M. All rights reserved.</div>
+  </footer>
+
+  <button id="toTop" class="btn" title="Back to top">↑</button>
+
+  <script>
+    // --- Floating bubbles ---
+    const bubbleContainer = document.getElementById('bubbles');
+    const BUBBLE_COUNT = 18;
+    for(let i=0;i<BUBBLE_COUNT;i++){
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      const size = Math.random()*80 + 20; // 20 - 100px
+      const left = Math.random()*100;     // 0-100vw
+      const delay = Math.random()*10;     // stagger
+      const dur = Math.random()*20 + 18;  // 18 - 38s
+      const startY = Math.random()*110 + 100; // below screen
+      b.style.width = b.style.height = size+'px';
+      b.style.left = left+'vw';
+      b.style.bottom = -startY+'px';
+      b.style.animationDuration = dur+'s';
+      b.style.animationDelay = delay+'s';
+      bubbleContainer.appendChild(b);
+    }
+
+    // --- Theme toggle ---
+    const themeBtn = document.getElementById('themeBtn');
+    const savedTheme = localStorage.getItem('theme');
+    if(savedTheme==='light') document.documentElement.classList.add('light');
+    themeBtn.addEventListener('click', ()=>{
+      document.documentElement.classList.toggle('light');
+      localStorage.setItem('theme', document.documentElement.classList.contains('light')? 'light':'dark');
+    });
+
+    // --- Accent hue control ---
+    const hue = document.getElementById('hue');
+    const applyHue = h => {
+      document.documentElement.style.setProperty('--accent', `${h} 90% 60%`);
+      document.documentElement.style.setProperty('--ring', `${h} 90% 70%`);
+    };
+    const savedHue = localStorage.getItem('hue');
+    if(savedHue){ hue.value = savedHue; applyHue(savedHue); }
+    hue.addEventListener('input', e=>{ applyHue(e.target.value); localStorage.setItem('hue', e.target.value); });
+
+    // --- Smooth scroll + back-to-top ---
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click', e=>{
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth'}); }
+    }));
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', ()=>{
+      toTop.style.display = window.scrollY > 600 ? 'inline-flex' : 'none';
+    });
+    toTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+    // --- Projects data + filter/search ---
+    const projects = [
+      {title:'Student Attendance CLI', stack:['python'], desc:'A simple CLI app for managing attendance with CSV export.', link:'#'},
+      {title:'Personal Portfolio', stack:['web','javascript'], desc:'This website! Vanilla HTML/CSS/JS with a purple bubble theme.', link:'#'},
+      {title:'DSA Practice in C++', stack:['cpp'], desc:'Implementations of classic data structures and algorithms.', link:'#'},
+      {title:'Java OOP Mini-Store', stack:['java'], desc:'Console-based inventory and billing using OOP concepts.', link:'#'}
+    ];
+    const grid = document.getElementById('projectGrid');
+    function render(list){
+      grid.innerHTML = list.map(p=>`
+        <article class="card">
+          <h3 style="margin:0 0 6px">${p.title}</h3>
+          <p style="margin:0 0 10px; color:var(--muted)">${p.desc}</p>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px">
+            ${p.stack.map(s=>`<span class="chip">${s}</span>`).join('')}
+          </div>
+          <a class="btn ghost" href="${p.link}">View</a>
+        </article>`).join('');
+    }
+    render(projects);
+    const search = document.getElementById('search');
+    const filter = document.getElementById('filter');
+    function applyFilters(){
+      const q = search.value.toLowerCase().trim();
+      const f = filter.value;
+      const out = projects.filter(p=>{
+        const inText = (p.title + ' ' + p.desc + ' ' + p.stack.join(' ')).toLowerCase().includes(q);
+        const inTag = f==='all' || p.stack.includes(f);
+        return inText && inTag;
+      });
+      render(out);
+    }
+    search.addEventListener('input', applyFilters);
+    filter.addEventListener('change', applyFilters);
+
+    // --- Contact form (basic validation + mailto) ---
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = data.get('name').trim();
+      const email = data.get('email').trim();
+      const message = data.get('message').trim();
+      if(message.length < 10){ status.textContent = 'Please write a little more in the message (min 10 chars).'; return; }
+      const body = encodeURIComponent(`Hi Nithin,\n\n${message}\n\n— ${name} (${email})`);
+      const subject = encodeURIComponent('Portfolio Contact');
+      window.location.href = `mailto:nithin_mohan07@example.com?subject=${subject}&body=${body}`;
+      status.textContent = 'Opening your email app…';
+      form.reset();
+    });
+
+    // --- Print to PDF (use browser print) ---
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    // --- Year ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
